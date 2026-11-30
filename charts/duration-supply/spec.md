@@ -71,3 +71,4 @@ Valuation choice: priced at each month's own yields, our Treasury series swings 
 - 2026-11-15: The Treasury fetch stops with the HTTP status when the Fiscal Data API is down, instead of failing later on the outage page with an unrelated error. No change to what the chart measures.
 - 2026-11-24: Read each prospectus from the filing's full submission, since EDGAR stopped serving filing folders' index.json and some older index pages. The bonds found are unchanged: 278, matching the November 5 snapshot.
 - 2026-11-27: The Treasury fetch retries up to five times over a few minutes before stopping, after the Fiscal Data API returned 503 on November 25 and 504 on November 26 during the evening refresh. No change to what the chart measures.
+- 2026-11-30: The SEC fetch retries up to five times over a few minutes before stopping, as the Treasury fetch does, after EDGAR returned 504 on one prospectus during the November 29 refresh. No change to what the chart measures.
