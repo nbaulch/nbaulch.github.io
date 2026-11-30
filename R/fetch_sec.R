@@ -4,7 +4,10 @@ sec_user_agent <- "Nicholas Baulch nicholas.baulch@gmail.com"
 
 sec_get <- function(url, path) {
   if (!file.exists(path)) {
-    response <- httr::RETRY("GET", url, httr::user_agent(sec_user_agent))
+    response <- httr::RETRY(
+      "GET", url, httr::user_agent(sec_user_agent),
+      times = 6, pause_base = 10, pause_cap = 120
+    )
     httr::stop_for_status(response)
     writeBin(httr::content(response, as = "raw"), path)
     # The SEC allows at most 10 requests a second.
