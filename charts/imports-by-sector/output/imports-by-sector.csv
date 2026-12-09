@@ -1,17 +1,17 @@
 sector,imports_base,imports_recent,imports_change,tariff_rate_base,tariff_rate_recent
-Copper,17.102,30.366,77.562,1.046,7.496
-Aluminum,27.445,30.583,11.431,3.676,40.028
-Trucks and vans,47.273,43.239,-8.534,0.238,10.25
-Furniture,55.557,47.073,-15.271,4.669,16.074
-Cell phones,50.953,53.298,4.602,0,2.32
-Steel,80.972,60.174,-25.686,4.424,35.172
-Vehicle parts,86.685,81.636,-5.824,3.927,11.962
-Apparel and footwear,107.588,101.226,-5.914,14.047,25.389
-Passenger vehicles,217.133,171.689,-20.929,1.612,14.63
-Pharmaceuticals,245.001,183.929,-24.927,0.028,0.303
-Energy,241.334,223.615,-7.342,0.143,0.062
-Food and farm goods,230.954,226.722,-1.833,1.53,6.487
-Electrical equipment,251.717,252.017,0.119,3.554,12.438
-Semiconductors and telecom equipment,165.942,286.282,72.519,1.324,2.41
-Machinery,313.227,313.937,0.227,2.728,12.839
-Computers and parts,217.375,596.455,174.39,0.42,0.679
+Aluminum,27.445,31.237,13.816,3.676,39.859
+Copper,17.102,33.614,96.553,1.046,7.068
+Trucks and vans,47.273,42.694,-9.686,0.238,10.511
+Furniture,55.557,47.422,-14.644,4.669,15.595
+Cell phones,50.953,54.076,6.129,0,1.145
+Steel,80.972,60.922,-24.763,4.424,35.162
+Vehicle parts,86.685,82.471,-4.861,3.927,11.052
+Apparel and footwear,107.588,102.147,-5.058,14.047,24.6
+Passenger vehicles,217.133,172.902,-20.37,1.612,14.456
+Pharmaceuticals,245.001,186.01,-24.078,0.028,0.275
+Food and farm goods,230.954,229.045,-0.826,1.53,6.107
+Energy,241.334,230.482,-4.497,0.143,0.066
+Electrical equipment,251.717,256.74,1.995,3.554,11.922
+Semiconductors and telecom equipment,165.942,304.831,83.697,1.324,2.186
+Machinery,313.227,320.414,2.294,2.728,12.275
+Computers and parts,217.375,648.815,198.478,0.42,0.602
