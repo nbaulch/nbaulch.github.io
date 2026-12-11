@@ -43,3 +43,4 @@ Why models differ: Federal Reserve Board, "Robustness of Long-Maturity Term Prem
 - 2026-09-26: Start the interest rates topic with a term premium chart.
 - 2026-09-26: A monthly decomposition of the change since December 2023 from DKW, following how Tedeschi and Moody's chart it, replaces a two-model bar chart (ACM against Kim-Wright, change over one and two years). Time series of levels and of 12-month changes were tried and dropped as hard to read. DKW is the one public model that also splits real rates from inflation. Renamed from `charts/term-premium/`.
 - 2026-09-26: A base of December 2021 was tried and dropped: the 2022 change in expected rates set the scale and made the other parts hard to see.
+- 2026-12-11: Year labels are drawn only inside the data. With November 2026 added, the last bar stretched the axis past January 2027 and drew a clipped "2027" label at the right edge.

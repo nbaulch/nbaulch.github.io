@@ -85,7 +85,9 @@ term_premium_chart <- ggplot(bars, aes(date, change)) +
   geom_line(data = changes, aes(y = yield, linetype = "10-year yield"), colour = chart_greys[["title"]], linewidth = 0.8) +
   scale_fill_manual(values = setNames(parts$colour, parts$part), labels = setNames(parts$label, parts$part)) +
   scale_linetype_manual(values = "solid") +
-  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  # Breaks only inside the data, so the bar for a November doesn't pull in a
+  # label for the next year at the plot's edge.
+  scale_x_date(breaks = seq(ceiling_date(min(changes$date), "year"), max(changes$date), by = "1 year"), date_labels = "%Y") +
   scale_y_continuous(breaks = scales::breaks_width(0.2)) +
   guides(fill = guide_legend(order = 1, nrow = 2), linetype = guide_legend(order = 2)) +
   theme_chart()
