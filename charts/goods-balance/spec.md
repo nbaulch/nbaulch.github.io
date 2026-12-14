@@ -49,3 +49,4 @@ For June 2019, March 2025, and July 2026, exports and imports of computers and p
 - 2026-09-28: Census end-use categories rather than chapters or a hand-built product list, so the categories match Census's own publication and can be checked against it.
 - 2026-09-28: Gold from product codes and descriptions rather than end use 14270, because end use leaves gold bars under 7115 in finished metal shapes.
 - 2026-09-28: Monthly, not seasonally adjusted, rather than quarterly. Census does not publish seasonally adjusted figures by product.
+- 2026-12-11: Year labels are drawn only inside the data, so the axis no longer labels 2027, a year with no data yet. Same fix as the yield decomposition chart.

@@ -87,7 +87,7 @@ balance_chart <- balance_chart_data |>
   geom_hline(yintercept = 0, colour = chart_greys[["baseline"]], linewidth = 0.4) +
   geom_point(data = balance_chart_data, aes(y = total), size = 0.9, colour = chart_greys[["title"]]) +
   scale_fill_manual(values = unname(chart_colors[c("blue", "teal", "orange", "gold", "grey")])) +
-  scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  scale_x_date(breaks = seq(floor_date(min(balance_chart_data$date), "year"), max(balance_chart_data$date), by = "1 year"), date_labels = "%Y") +
   scale_y_continuous(breaks = scales::breaks_width(50)) +
   theme_chart()
 
