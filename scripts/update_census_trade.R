@@ -3,7 +3,7 @@
 # Run by .github/workflows/census-trade-data.yml, which has the token to upload.
 #
 # Census reposts past months when it revises them, as it does each June, so a
-# month is pulled again whenever its file's Last-Modified date changes. The
+# month is pulled again when its file's Last-Modified date moves later. The
 # manifest records the date each stored file came from, and is uploaded after
 # every file so a run that stops early resumes where it left off.
 
@@ -25,7 +25,12 @@ gh <- function(...) {
   if (status != 0) stop("gh ", paste(...), " failed")
 }
 
-upload <- function(path) gh("release", "upload", release, path, "--clobber")
+# GitHub now and then answers an upload with a 502.
+upload <- insistently(
+  \(path) gh("release", "upload", release, path, "--clobber"),
+  rate_backoff(pause_base = 10, max_times = 4),
+  quiet = FALSE
+)
 
 source_modified <- function(flow, month) {
   # Months not yet released answer 404, which needs no retry.
@@ -62,8 +67,29 @@ sources <- expand_grid(
   mutate(source_modified = map2_chr(flow, date, source_modified)) |>
   filter(!is.na(source_modified))
 
+# An upload that fails after --clobber has deleted the old asset leaves a file
+# in the manifest that the release no longer has.
+release_files <- system2(
+  "gh", c("api", paste0("repos/{owner}/{repo}/releases/tags/", release), "--jq", shQuote(".assets[].name")),
+  stdout = TRUE
+)
+# Without the list every month would look missing and be pulled again.
+if (!is.null(attr(release_files, "status"))) stop("Could not list the files in the ", release, " release")
+
+# Census serves each file from several servers whose Last-Modified dates
+# differ by a few seconds, so only a date more than an hour later is a
+# revision. An exact match re-pulled unchanged months every few days.
 to_update <- sources |>
-  anti_join(manifest, by = c("flow", "date", "source_modified")) |>
+  left_join(
+    select(manifest, flow, date, file, stored_modified = source_modified),
+    by = c("flow", "date")
+  ) |>
+  filter(
+    is.na(stored_modified) |
+      !file %in% release_files |
+      dmy_hms(source_modified) > dmy_hms(stored_modified) + hours(1)
+  ) |>
+  select(flow, date, source_modified) |>
   arrange(date, flow)
 
 message(nrow(to_update), " of ", nrow(sources), " monthly files are new or revised")
