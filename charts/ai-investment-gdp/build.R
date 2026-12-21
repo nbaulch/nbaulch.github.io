@@ -6,6 +6,7 @@ library(lubridate)
 library(ggplot2)
 
 source("R/fetch_bea.R")
+source("R/fetch_fred.R")
 source("R/chart_style.R")
 source("charts/ai-investment-gdp/contributions.R")
 

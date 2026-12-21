@@ -9,6 +9,7 @@ library(slider)
 library(patchwork)
 
 source("R/fetch_bea.R")
+source("R/fetch_fred.R")
 source("R/price_indexes.R")
 source("R/fetch_clevelandfed.R")
 source("R/fetch_nyfed.R")
@@ -27,7 +28,7 @@ pce_series <- c(
 
 pce <- fetch_bea_nipa(pce_series, frequency = "M")
 median_pce <- fetch_clevelandfed_median_pce()
-trimmed_mean <- tidyusmacro::getFRED(
+trimmed_mean <- fetch_fred_series(
   twelve_month = "PCETRIM12M159SFRBDAL",
   six_month = "PCETRIM6M680SFRBDAL",
   one_month = "PCETRIM1M158SFRBDAL"
