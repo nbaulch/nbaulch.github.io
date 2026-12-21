@@ -34,14 +34,11 @@ upload <- insistently(
 
 source_modified <- function(flow, month) {
   # Months not yet released answer 404, which needs no retry.
-  # A server has now and then answered 200 without a Last-Modified date; that
-  # month waits for the next run too.
   response <- httr::RETRY("HEAD", census_trade_url(flow, month), terminate_on = 404, quiet = TRUE)
-  modified <- httr::headers(response)[["last-modified"]]
-  if (httr::status_code(response) != 200 || is.null(modified)) {
+  if (httr::status_code(response) != 200) {
     return(NA_character_)
   }
-  modified
+  httr::headers(response)[["last-modified"]]
 }
 
 dir.create(store_dir, recursive = TRUE, showWarnings = FALSE)
