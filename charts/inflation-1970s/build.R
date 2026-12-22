@@ -5,6 +5,7 @@ library(stringr)
 library(lubridate)
 library(ggplot2)
 
+source("R/fetch_fred.R")
 source("R/chart_style.R")
 
 chart_dir <- "charts/inflation-1970s"
@@ -15,7 +16,7 @@ shift_months <- 571
 plot_start <- ymd("2015-01-01")
 plot_end <- ymd("2030-12-01")
 
-cpi <- tidyusmacro::getFRED(cpi = "CPIAUCSL")
+cpi <- fetch_fred_series(cpi = "CPIAUCSL")
 
 # FRED's download carries no release date, so the snapshot is named by the last
 # month it covers.

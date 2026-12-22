@@ -7,6 +7,7 @@ library(stringr)
 library(lubridate)
 library(ggplot2)
 
+source("R/fetch_fred.R")
 source("R/fetch_treasury.R")
 source("R/fetch_nyfed.R")
 source("R/fetch_sec.R")
@@ -105,13 +106,13 @@ hyperscalers_outstanding <- tibble(date = month_ends) |>
 # changes in the securities held, not swings in yields. Hyperscaler bonds are
 # priced on the Treasury curve, ignoring their credit spread.
 latest_curves <- bind_rows(
-  tidyusmacro::getFRED(
+  fetch_fred_series(
     `0.083` = "DGS1MO", `0.25` = "DGS3MO", `0.5` = "DGS6MO", `1` = "DGS1", `2` = "DGS2", `3` = "DGS3",
     `5` = "DGS5", `7` = "DGS7", `10` = "DGS10", `20` = "DGS20", `30` = "DGS30"
   ) |>
     month_end_curve() |>
     mutate(curve = "nominal"),
-  tidyusmacro::getFRED(`5` = "DFII5", `7` = "DFII7", `10` = "DFII10", `20` = "DFII20", `30` = "DFII30") |>
+  fetch_fred_series(`5` = "DFII5", `7` = "DFII7", `10` = "DFII10", `20` = "DFII20", `30` = "DFII30") |>
     month_end_curve() |>
     mutate(curve = "real")
 ) |>

@@ -115,3 +115,4 @@ The script compares price growth for BEA's computer imports, computer exports, a
 - 2026-09-26: Checked how BEA treats chips and solid-state drives. They are not in equipment investment, so netting all semiconductor trade would overstate the offset. Semiconductors stay out, following the FEDS Note.
 - 2026-09-26: Name the four components rather than calling the total "AI investment", since they also carry spending unrelated to AI.
 - 2026-09-26: Plot four-quarter averages instead of quarterly contributions, since quarterly bars swing widely. `reproduce.R` still checks the quarterly figures.
+- 2026-12-21: FRED downloads go through `fetch_fred_series()`, which retries for several minutes and stops if any series is missing. `getFRED()` drops a series it cannot download and returns the rest without an error. The same FRED errors stopped other charts on December 19 and 20; this chart's builds succeeded. No change to what the chart measures.

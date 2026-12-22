@@ -14,7 +14,7 @@ source("charts/ai-investment-gdp/contributions.R")
 chart_dir <- "charts/ai-investment-gdp"
 
 # BLS import price indexes by end use and producer price indexes, from FRED.
-bls_prices <- tidyusmacro::getFRED(
+bls_prices <- fetch_fred_series(
   import_computers_and_parts = "IR213COM",
   import_parts = "IR21301",
   import_semiconductors = "IR21320",
