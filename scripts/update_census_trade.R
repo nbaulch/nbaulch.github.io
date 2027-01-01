@@ -32,11 +32,19 @@ upload <- insistently(
   quiet = FALSE
 )
 
-source_modified <- function(flow, month) {
-  # Months not yet released answer 404, which needs no retry.
-  # A server has now and then answered 200 without a Last-Modified date; that
-  # month waits for the next run too.
-  response <- httr::RETRY("HEAD", census_trade_url(flow, month), terminate_on = 404, quiet = TRUE)
+source_modified <- function(flow, month, stored) {
+  # Months not yet released answer 404. Since December 2026 Census's server
+  # also answers 404 to about a third of requests for files it has, and gives
+  # the same answer on a reused connection, so each try opens a new one. A
+  # stored month is asked once, since a revision missed today is caught on a
+  # later run; a month not yet stored is asked again, so a new release is not
+  # missed for days. A server has now and then answered 200 without a
+  # Last-Modified date; that month waits for the next run too.
+  response <- httr::RETRY(
+    "HEAD", census_trade_url(flow, month), httr::config(fresh_connect = TRUE),
+    times = if (stored) 3 else 10, pause_cap = 5,
+    terminate_on = if (stored) 404, quiet = TRUE
+  )
   modified <- httr::headers(response)[["last-modified"]]
   if (httr::status_code(response) != 200 || is.null(modified)) {
     return(NA_character_)
@@ -67,7 +75,10 @@ sources <- expand_grid(
   flow = c("imports", "exports"),
   date = seq(ymd("2010-01-01"), floor_date(today(), "month"), by = "month")
 ) |>
-  mutate(source_modified = map2_chr(flow, date, source_modified)) |>
+  mutate(
+    stored = paste(flow, date) %in% paste(manifest$flow, manifest$date),
+    source_modified = pmap_chr(list(flow, date, stored), source_modified)
+  ) |>
   filter(!is.na(source_modified))
 
 # An upload that fails after --clobber has deleted the old asset leaves a file
